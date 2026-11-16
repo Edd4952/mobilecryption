@@ -76,6 +76,7 @@ export default function MapScreen() {
   } = useGameRun();
   const lastCompletedMapNumberRef = useRef<number | null>(null);
   const [deckModalVisible, setDeckModalVisible] = useState(false);
+  const [pauseMenuVisible, setPauseMenuVisible] = useState(false);
   const swipeToDeckResponder = useMemo(
     () =>
       PanResponder.create({
@@ -391,6 +392,17 @@ export default function MapScreen() {
     ]),
   );
 
+  useFocusEffect(
+    useCallback(() => {
+      if (map.selectedNodeId && map.selectedNodeId !== playerPosition.nodeInstanceId) {
+        setMapState((current) => ({
+          ...current,
+          selectedNodeId: current.playerPosition.nodeInstanceId,
+        }));
+      }
+    }, [map.selectedNodeId, playerPosition.nodeInstanceId, setMapState]),
+  );
+
   return (
     <View style={styles.screen}>
       <ScrollView
@@ -573,7 +585,10 @@ export default function MapScreen() {
       </ScrollView>
 
       <View style={styles.menuOverlay} pointerEvents="box-none">
-        <Pressable style={styles.menuButton} onPress={() => router.push("/")}>
+        <Pressable
+          style={styles.menuButton}
+          onPress={() => setPauseMenuVisible(true)}
+        >
           <MaterialCommunityIcons
             name="menu"
             size={36}
@@ -581,6 +596,39 @@ export default function MapScreen() {
           />
         </Pressable>
       </View>
+
+      <Modal
+        visible={pauseMenuVisible}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setPauseMenuVisible(false)}
+      >
+        <View style={styles.modalRoot}>
+          <Pressable
+            style={styles.modalBackdrop}
+            onPress={() => setPauseMenuVisible(false)}
+          />
+          <View style={styles.pauseMenuCard}>
+            <View style={styles.pauseMenuButtons}>
+              <Pressable
+                style={styles.pauseMenuButton}
+                onPress={() => setPauseMenuVisible(false)}
+              >
+                <Text style={styles.pauseMenuButtonText}>Resume</Text>
+              </Pressable>
+              <Pressable
+                style={styles.pauseMenuButton}
+                onPress={() => {
+                  setPauseMenuVisible(false);
+                  router.push("/");
+                }}
+              >
+                <Text style={styles.pauseMenuButtonText}>Main Menu</Text>
+              </Pressable>
+            </View>
+          </View>
+        </View>
+      </Modal>
 
       {/* Deck Modal */}
       <Modal
@@ -691,6 +739,27 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: "#f59e0b",
     padding: 12,
+  },
+  pauseMenuCard: {
+    width: "88%",
+    maxWidth: 420,
+    borderRadius: 12,
+    borderWidth: 1,
+    padding: 12,
+    backgroundColor: "#0b1222",
+  },
+  pauseMenuButtons: {
+    gap: 10,
+  },
+  pauseMenuButton: {
+    borderWidth: 1,
+    borderRadius: 8,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+  },
+  pauseMenuButtonText: {
+    color: "#ffffff",
+    textAlign: "center",
   },
   modalHeader: {
     flexDirection: "row",

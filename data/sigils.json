@@ -1,0 +1,59 @@
+[
+  {
+    "name": "Flying",
+    "description": "A card bearing this sigil leaps over the opposing card and attacks the enemy directly.",
+    "icon": "feather"
+  },
+  {
+    "name": "Mighty Leap",
+    "description": "A card bearing this sigil blocks flying cards.",
+    "icon": "shield-airplane"
+  },
+  {
+    "name": "Leader",
+    "description": "Creatures adjacent to a card bearing this sigil gain 1 Power.",
+    "icon": "arrows-left-right",
+    "iconLibrary": "FontAwesome6"
+  },
+  {
+    "name": "Fledgling",
+    "description": "A card bearing this sigil will grow into a more powerful form after 1 turn on the board.",
+    "icon": "clock"
+  },
+  {
+    "name": "Sprinter",
+    "description": "A card bearing this sigil will move in the direction inscribed.",
+    "icon": "arrow-right"
+  },
+  {
+    "name": "Sprint left",
+    "description": "A card bearing this sigil will move in the direction inscribed.",
+    "icon": "arrow-left"
+  },
+  {
+    "name": "Bifurcated Strike",
+    "description": "A card bearing this sigil will strike in the slots next to the opposing slot.",
+    "icon": "call-split"
+  },
+  {
+    "name": "Touch of Death",
+    "description": "A card bearing this sigil will instantly destroy any card it attacks.",
+    "icon": "skull-crossbones"
+  },
+  {
+    "name": "Prickly",
+    "description": "A card bearing this sigil will deal damage to any card that attacks it.",
+    "icon": "road-spikes",
+    "iconLibrary": "FontAwesome6"
+  },
+  {
+    "name": "Tailwind",
+    "description": "When a card bearing this sigil would be struck, it tries to move right, then left. If it moves, a Tail (0 attack, 2 health) is created in its place.",
+    "icon": "tailwind"
+  },
+  {
+    "name": "Trinket Bearer",
+    "description": "When a card bearing this sigil is played, a random trinket is added to your trinket slots unless your trinket slots are full.",
+    "icon": "bag-personal"
+  }
+]

@@ -1,0 +1,39 @@
+[
+  {
+    "id": "start",
+    "icon": "circle-slice-8"
+  },
+  {
+    "id": "newcard",
+    "icon": "cards-playing-outline"
+  },
+  {
+    "id": "newcardCost",
+    "icon": "bloodtype",
+    "iconLibrary": "MaterialIcons"
+  },
+  {
+    "id": "newcardClass",
+    "icon": "shape-outline"
+  },
+  {
+    "id": "campfire",
+    "icon": "fire"
+  },
+  {
+    "id": "trinket",
+    "icon": "bag-personal"
+  },
+  {
+    "id": "sacrifice",
+    "icon": "table-furniture"
+  },
+  {
+    "id": "totem",
+    "icon": "chess-rook"
+  },
+  {
+    "id": "battle",
+    "icon": "skull"
+  }
+]

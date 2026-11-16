@@ -2,29 +2,29 @@ import { CardView } from "@/components/card-view";
 import { ThemedText } from "@/components/themed-text";
 import { TotemView } from "@/components/totem-view";
 import {
-  FontAwesome,
-  FontAwesome6,
-  MaterialCommunityIcons,
+    FontAwesome,
+    FontAwesome6,
+    MaterialCommunityIcons,
 } from "@expo/vector-icons";
 import Octicons from "@expo/vector-icons/Octicons";
 import { useFocusEffect, useIsFocused } from "@react-navigation/native";
 import { useRouter } from "expo-router";
 import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
+    useCallback,
+    useEffect,
+    useMemo,
+    useRef,
+    useState,
 } from "react";
 import {
-  Animated,
-  Easing,
-  LayoutChangeEvent,
-  Modal,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  View,
+    Animated,
+    Easing,
+    LayoutChangeEvent,
+    Modal,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    View,
 } from "react-native";
 import { Card, cards, miscCards, sigils, sigilsByName } from "../cards";
 import { useGameRun, type LevelDifficulty } from "../game-state";
@@ -216,7 +216,11 @@ export default function Battle() {
   });
 
   const hasSigil = (card: BattleCard | null, sigilName: string) =>
-    Boolean(card?.sigils.some((sigil) => sigil.name === sigilName));
+    Boolean(
+      card &&
+      (card.sigils.some((sigil) => sigil.name === sigilName) ||
+        (card.bonusSigilNames ?? []).includes(sigilName)),
+    );
 
   const shouldApplyTotemToCard = (
     card: BattleCard | Card | null,
@@ -300,7 +304,9 @@ export default function Battle() {
     card: Card,
     options?: { isPlayerCard?: boolean },
   ) => {
-    const firstSigilName = card.sigils[0]?.name;
+    const firstSigilName =
+      card.sigils[0]?.name ??
+      (card.bonusSigilNames ?? []).find((name) => Boolean(sigilsByName[name]));
     const totemSigilName =
       !firstSigilName && options?.isPlayerCard
         ? totemBodySigil?.name
@@ -1946,6 +1952,7 @@ const styles = StyleSheet.create({
   cardSlot: {
     width: "23%",
     aspectRatio: 3 / 4,
+    padding: "4%",
     borderRadius: 4,
     borderWidth: 2,
     borderColor: "#3b2c1e",

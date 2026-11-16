@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Squirrel",
+    "class": "Miscellaneous",
+    "image": "https://static.wikia.nocookie.net/duelyst/images/7/7c/Hawk_card.png/revision/latest?cb=20151109004244",
+    "damage": 0,
+    "health": 1,
+    "sigils": [],
+    "cost": 0,
+    "costType": "Blood"
+  },
+  {
+    "name": "Packrat",
+    "class": "Miscellaneous",
+    "image": "https://static.wikia.nocookie.net/duelyst/images/7/7c/Hawk_card.png/revision/latest?cb=20151109004244",
+    "damage": 2,
+    "health": 2,
+    "sigils": ["Trinket Bearer"],
+    "cost": 2,
+    "costType": "Blood"
+  }
+]

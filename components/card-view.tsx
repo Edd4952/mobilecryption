@@ -1,4 +1,4 @@
-import { Card } from "@/app/cards";
+import { Card, sigilsByName } from "@/app/cards";
 import { ThemedText } from "@/components/themed-text";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
@@ -39,6 +39,18 @@ export function CardView({
   const resolvedWidth = width ?? BASE_WIDTH;
   const resolvedHeight = height ?? resolvedWidth * (BASE_HEIGHT / BASE_WIDTH);
   const resolvedScale = scale ?? resolvedWidth / BASE_WIDTH;
+  const bonusOverlaySigils = useMemo(() => {
+    const existingNames = new Set(card.sigils.map((sigil) => sigil.name));
+    return (card.bonusSigilNames ?? [])
+      .map((name) => sigilsByName[name])
+      .filter((sigil): sigil is NonNullable<typeof sigil> => Boolean(sigil))
+      .filter((sigil) => !existingNames.has(sigil.name))
+      .map((sigil) => ({
+        sigil,
+        side: "left" as const,
+        color: "#00ffff",
+      }));
+  }, [card.bonusSigilNames, card.sigils]);
   const sigilIconSize = (card.sigils.length > 1 ? 10 : 20) * resolvedScale;
   const isBoneCost = card.costType === "Bone";
   const renderedDamage = displayDamage ?? card.damage;
@@ -50,15 +62,15 @@ export function CardView({
   );
   const normalizedOverlaySigils = useMemo(() => {
     const fromSingle = overlaySigil
-      ? [{ sigil: overlaySigil, side: "left" as const, color: "#ff0000" }]
+      ? [{ sigil: overlaySigil, side: "right" as const, color: "#ff0000" }]
       : [];
     const fromList = (overlaySigils ?? []).map((entry) => ({
       sigil: entry.sigil,
       side: entry.side ?? "left",
       color: entry.color ?? "#ffffff",
     }));
-    return [...fromSingle, ...fromList];
-  }, [overlaySigil, overlaySigils]);
+    return [...bonusOverlaySigils, ...fromSingle, ...fromList];
+  }, [bonusOverlaySigils, overlaySigil, overlaySigils]);
   const leftOverlays = normalizedOverlaySigils.filter(
     (entry) => entry.side === "left",
   );
@@ -186,7 +198,10 @@ export function CardView({
 
         <Pressable
           style={styles.sigils}
-          disabled={!onInfoPress || card.sigils.length === 0}
+          disabled={
+            !onInfoPress ||
+            card.sigils.length + (card.bonusSigilNames?.length ?? 0) === 0
+          }
           onPress={() => onInfoPress?.(card)}
           hitSlop={6}
         >
@@ -235,16 +250,16 @@ const makeStyles = (
     overlaySigilLayer: {
       ...StyleSheet.absoluteFillObject,
     },
-    overlayLeftSigil: {
+    overlayRightSigil: {
       position: "absolute",
-      left: 4 * scale,
+      right: 4 * scale,
       top: "55%",
       borderColor: "#ff0000",
       borderWidth: 3 * scale,
     },
-    overlayRightSigil: {
+    overlayLeftSigil: {
       position: "absolute",
-      right: 4 * scale,
+      left: 4 * scale,
       top: "55%",
       borderColor: "#00ffff",
       borderWidth: 3 * scale,
