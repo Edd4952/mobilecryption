@@ -338,7 +338,10 @@ export default function TotemScreen() {
           </ThemedText>
 
           {canAssemble ? (
-            <ScrollView contentContainerStyle={styles.assembleScrollContent}>
+            <ScrollView
+              style={styles.assembleScroll}
+              contentContainerStyle={styles.assembleScrollContent}
+            >
               <View style={styles.grid}>
                 {assembledParts.map((part) => {
                   const isSelected =
@@ -373,7 +376,6 @@ export default function TotemScreen() {
                           sigilOffsetX={-2}
                           sigilOffsetY={13}
                           style={styles.gridPreview}
-
                         />
                       )}
                     </Pressable>
@@ -463,6 +465,10 @@ const styles = StyleSheet.create({
     width: "100%",
     height: "100%",
   },
+  assembleScroll: {
+    flex: 1,
+    width: "100%",
+  },
   assembleScrollContent: {
     flexGrow: 1,
     paddingBottom: 20,
@@ -478,15 +484,14 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   gridItem: {
-    width: "40%",
+    width: "47%",
+    aspectRatio: 1,
     backgroundColor: "#111111",
     borderRadius: 8,
     borderWidth: 2,
     borderColor: "#374151",
     paddingVertical: 8,
     paddingHorizontal: 6,
-    minWidth: 132,
-    minHeight: 132,
     alignItems: "center",
     justifyContent: "flex-start",
     gap: 5,

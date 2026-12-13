@@ -2,29 +2,29 @@ import { CardView } from "@/components/card-view";
 import { ThemedText } from "@/components/themed-text";
 import { TotemView } from "@/components/totem-view";
 import {
-    FontAwesome,
-    FontAwesome6,
-    MaterialCommunityIcons,
+  FontAwesome,
+  FontAwesome6,
+  MaterialCommunityIcons,
 } from "@expo/vector-icons";
 import Octicons from "@expo/vector-icons/Octicons";
 import { useFocusEffect, useIsFocused } from "@react-navigation/native";
 import { useRouter } from "expo-router";
 import React, {
-    useCallback,
-    useEffect,
-    useMemo,
-    useRef,
-    useState,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
 } from "react";
 import {
-    Animated,
-    Easing,
-    LayoutChangeEvent,
-    Modal,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    View,
+  Animated,
+  Easing,
+  LayoutChangeEvent,
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
 } from "react-native";
 import { Card, cards, miscCards, sigils, sigilsByName } from "../cards";
 import { useGameRun, type LevelDifficulty } from "../game-state";
@@ -48,6 +48,7 @@ type LevelTypeName =
 
 const MIN_SPAWN_ROUNDS = 5;
 const MAX_SPAWN_ROUNDS = 10;
+const CARD_SLOT_MAX_BORDER_WIDTH = 3;
 
 const randomInt = (min: number, max: number) =>
   Math.floor(Math.random() * (max - min + 1)) + min;
@@ -1518,6 +1519,9 @@ export default function Battle() {
                 key={id}
                 style={[
                   styles.cardSlot,
+                  slotSize && {
+                    minHeight: slotSize.height + 2 * CARD_SLOT_MAX_BORDER_WIDTH,
+                  },
                   isPlaceable && styles.cardSlotPlaceable,
                   isSacrificeTarget && styles.cardSlotSacrificeTarget,
                   isSacrificeSelected && styles.cardSlotSacrificeSelected,
@@ -1525,18 +1529,27 @@ export default function Battle() {
                 ]}
                 disabled={isAnimating}
                 onLayout={(event) => {
-                  if (slotSize) {
+                  if (id !== 0) {
                     return;
                   }
-                  const { width, height } = event.nativeEvent.layout;
-                  if (width > 0 && height > 0) {
-                    setSlotSize({ width, height });
+                  const width =
+                    event.nativeEvent.layout.width -
+                    2 * CARD_SLOT_MAX_BORDER_WIDTH;
+                  if (width > 0) {
+                    setSlotSize((current) =>
+                      current?.width === width
+                        ? current
+                        : { width, height: width * (4 / 3) },
+                    );
                   }
                 }}
                 onPress={() => handlePlaceCard(id)}
               >
                 <Animated.View
-                  style={{ transform: [{ translateY: slotY[id] }] }}
+                  style={[
+                    styles.cardSlotContent,
+                    { transform: [{ translateY: slotY[id] }] },
+                  ]}
                 >
                   {cardInSlot ? (
                     <CardView
@@ -1623,13 +1636,21 @@ export default function Battle() {
             width: "100%",
           }}
         >
-          <View style={{ flexDirection: "row", gap: 4 }}>
+          <View
+            style={{
+              flexDirection: "row",
+              flex: totemHeadClass && totemBodySigil ? 3 : 2,
+              minWidth: 0,
+              gap: 4,
+            }}
+          >
             <Pressable
               style={{
                 backgroundColor: "#ffe45c",
                 borderRadius: 4,
                 height: 92,
-                width: 60,
+                flex: 1,
+                minWidth: 0,
                 justifyContent: "center",
                 alignItems: "center",
               }}
@@ -1682,15 +1703,21 @@ export default function Battle() {
 
           {/*grab more cards*/}
           <Animated.View
-            style={{ opacity: drawButtonOpacity, flexDirection: "row", gap: 4 }}
+            style={{
+              opacity: drawButtonOpacity,
+              flexDirection: "row",
+              flex: drawPile.length > 0 ? 2 : 1,
+              minWidth: 0,
+              gap: 4,
+            }}
           >
             <Pressable
               style={{
-                padding: 12,
                 backgroundColor: "#b28920",
                 borderRadius: 4,
                 height: 92,
-                width: 69,
+                flex: 1,
+                minWidth: 0,
                 justifyContent: "center",
                 alignItems: "center",
               }}
@@ -1704,11 +1731,11 @@ export default function Battle() {
             {drawPile.length > 0 ? (
               <Pressable
                 style={{
-                  padding: 12,
                   backgroundColor: "#b28920",
                   borderRadius: 4,
                   height: 92,
-                  width: 69,
+                  flex: 1,
+                  minWidth: 0,
                   justifyContent: "center",
                   alignItems: "center",
                 }}
@@ -1952,11 +1979,15 @@ const styles = StyleSheet.create({
   cardSlot: {
     width: "23%",
     aspectRatio: 3 / 4,
-    padding: "4%",
     borderRadius: 4,
     borderWidth: 2,
     borderColor: "#3b2c1e",
     backgroundColor: "#20140b",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  cardSlotContent: {
+    ...StyleSheet.absoluteFillObject,
     justifyContent: "center",
     alignItems: "center",
   },
@@ -1983,7 +2014,8 @@ const styles = StyleSheet.create({
   },
   boneTrinketStack: {
     height: 92,
-    minWidth: 60,
+    flex: 1,
+    minWidth: 0,
     justifyContent: "space-between",
     alignItems: "center",
   },
@@ -2017,7 +2049,8 @@ const styles = StyleSheet.create({
     fontSize: 11,
   },
   totemButtonCompact: {
-    minWidth: 38,
+    flex: 1,
+    minWidth: 0,
     height: 92,
     borderRadius: 4,
     borderWidth: 2,
@@ -2025,7 +2058,6 @@ const styles = StyleSheet.create({
     backgroundColor: "#b91c1c",
     justifyContent: "center",
     alignItems: "center",
-    paddingHorizontal: 8,
     paddingVertical: 8,
     gap: 8,
   },

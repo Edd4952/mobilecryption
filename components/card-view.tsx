@@ -238,6 +238,7 @@ const makeStyles = (
       borderColor: "#fff",
       borderWidth: 1 * scale,
       width: "100%",
+      justifyContent: "center",
     },
     image: {
       width: "100%",
@@ -276,6 +277,8 @@ const makeStyles = (
     },
     name: {
       fontSize: 17 * scale,
+      lineHeight: 21 * scale,
+      includeFontPadding: false,
       color: "#fff",
       textAlign: "center",
       fontWeight: "bold",
@@ -305,6 +308,8 @@ const makeStyles = (
     cardinfotext: {
       fontWeight: "bold",
       fontSize: 25 * scale,
+      lineHeight: 26 * scale,
+      includeFontPadding: false,
       paddingHorizontal: 4 * scale,
     },
   });
