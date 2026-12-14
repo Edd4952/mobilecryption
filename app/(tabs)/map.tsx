@@ -394,7 +394,10 @@ export default function MapScreen() {
 
   useFocusEffect(
     useCallback(() => {
-      if (map.selectedNodeId && map.selectedNodeId !== playerPosition.nodeInstanceId) {
+      if (
+        map.selectedNodeId &&
+        map.selectedNodeId !== playerPosition.nodeInstanceId
+      ) {
         setMapState((current) => ({
           ...current,
           selectedNodeId: current.playerPosition.nodeInstanceId,
@@ -676,6 +679,7 @@ const styles = StyleSheet.create({
   },
   menuButton: {
     padding: 2,
+    marginTop: 15,
   },
   mapCanvas: { gap: 32, position: "relative", paddingBottom: 24 },
   progressBadge: {

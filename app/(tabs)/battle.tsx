@@ -155,6 +155,9 @@ export default function Battle() {
   const slotY = useRef<Animated.Value[]>(
     Array.from({ length: 12 }, () => new Animated.Value(0)),
   ).current;
+  const damageFlashOpacity = useRef<Animated.Value[]>(
+    Array.from({ length: 12 }, () => new Animated.Value(0)),
+  ).current;
   const rulebookScrollRef = useRef<ScrollView | null>(null);
   const rulebookOffsetsRef = useRef<Record<string, number>>({});
   const drawButtonOpacity = useRef(new Animated.Value(1)).current;
@@ -1117,6 +1120,16 @@ export default function Battle() {
         c ? cloneCard(c) : null,
       );
 
+      const flashDamageAt = (slotIndex: number) => {
+        damageFlashOpacity[slotIndex].stopAnimation();
+        damageFlashOpacity[slotIndex].setValue(0.6);
+        Animated.timing(damageFlashOpacity[slotIndex], {
+          toValue: 0,
+          duration: 250,
+          useNativeDriver: true,
+        }).start();
+      };
+
       const applyDirectDamage = async (
         amount: number,
         isPlayerAttack: boolean,
@@ -1219,6 +1232,8 @@ export default function Battle() {
           return;
         }
 
+        flashDamageAt(targetSlot);
+
         const damageToApply = touchOfDeath ? currentDefender.health : amount;
         const newHealth = currentDefender.health - damageToApply;
         if (newHealth > 0) {
@@ -1289,6 +1304,9 @@ export default function Battle() {
               !hasBattleSigil(defender, "Mighty Leap", isPlayerDefender));
 
           if (!defender || bypassesBlock) {
+            if (!defender && damage > 0) {
+              flashDamageAt(targetSlot);
+            }
             await applyDirectDamage(damage, isPlayerAttack);
             continue;
           }
@@ -1580,6 +1598,13 @@ export default function Battle() {
                   ) : (
                     <FontAwesome name="paw" size={24} color="#4c2a0d" />
                   )}
+                  <Animated.View
+                    pointerEvents="none"
+                    style={[
+                      styles.damageFlash,
+                      { opacity: damageFlashOpacity[id] },
+                    ]}
+                  />
                 </Animated.View>
               </Pressable>
             );
@@ -1941,6 +1966,7 @@ const styles = StyleSheet.create({
   },
   menuButton: {
     padding: 2,
+    marginTop: 15,
   },
   container: {
     flexGrow: 1,
@@ -1990,6 +2016,11 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFillObject,
     justifyContent: "center",
     alignItems: "center",
+  },
+  damageFlash: {
+    ...StyleSheet.absoluteFillObject,
+    borderRadius: 4,
+    backgroundColor: "#ff9999",
   },
   cardSlotPlaceable: {
     borderColor: "#e3e66b",
